@@ -1,0 +1,15 @@
+<group name="soc_lab,">
+  <rule id="110641" level="8">
+    <if_sid>5402</if_sid>
+    <match type="pcre2">COMMAND=/(?:usr/)?(?:s)?bin/(?:visudo|sudoedit)(?:\s|$)</match>
+    <description>Root sudo session invoked a privileged editor. Review the change ticket.</description>
+    <mitre><id>T1548.003</id></mitre>
+    <group>privileged_editor,</group>
+  </rule>
+  <rule id="110642" level="9">
+    <if_sid>5402</if_sid>
+    <match type="pcre2">COMMAND=/(?:usr/)?sbin/(?:useradd|usermod|groupadd|groupmod)(?:\s|$)</match>
+    <description>Root sudo session invoked account administration. Verify target and authorization.</description>
+    <group>account_admin,</group>
+  </rule>
+</group>
