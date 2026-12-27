@@ -2,7 +2,7 @@
 
 **Decision date** 2026-11-27
 
-**Status** Owner-approved platform preference, subject to patch, compatibility and performance checks.
+**Status** Owner-approved platform preference, with patching deferred and compatibility and performance checks pending.
 
 ## Context and decision
 
@@ -12,7 +12,7 @@ Hyper-V remains a possible alternative if Workstation cannot meet the acceptance
 
 ## Consequences and review
 
-Phase 02A confirmed Workstation 17.6.2. See the [upgrade guide](../../documentation/setup/vmware-upgrade.md) for the 26H1u1 recommendation, dated vendor advisories, WHP compatibility and network recovery procedure. The owner will authorize any upgrade separately.
+Phase 02A confirmed Workstation 17.6.2. See the [upgrade guide](../../documentation/setup/vmware-upgrade.md) for the conditional 26H2 target, dated vendor advisories, WHP compatibility and network recovery procedure. The owner will authorize any upgrade separately.
 
 On a host with VBS, Workstation may use Windows Hypervisor Platform. In Phase 02, verify ordinary guest boot, snapshot restore, clock stability and responsiveness with representative load. Record peak RAM, paging and CPU during each startup order. If performance is unacceptable, try rotating endpoints and review the platform choice before further changes.
 

@@ -10,7 +10,7 @@ Use this checklist before the first server boot and again before increasing gues
 | Available RAM | 11.01 GiB at 16:19, 9.30 GiB at 22:26 | The later sample is 1.70 GiB below the single-server planning target |
 | Lab drive E | 682.75 GiB free at 22:26 | The initial 250 GiB lab envelope fits. Check for growth before snapshots or backup |
 | Host security at 16:19 | VBS running, WHP installed, Defender antivirus and real-time protection on, all three firewall profiles enabled | Preserve this posture through the hypervisor upgrade |
-| VMware | Workstation 17.6.2 build 24409262 on Windows 11 Pro 25H2 build 26200.9974 | Review and approve the [upgrade plan](../setup/vmware-upgrade.md) first |
+| VMware | Workstation 17.6.2 build 24409262 on Windows 11 Pro 25H2 build 26200.9974 | Retain the installed version for the first compatibility check. See the [deferred security upgrade plan](../setup/vmware-upgrade.md) |
 
 ## Decide how many guests to start
 
@@ -50,4 +50,4 @@ The QEMU process observed in the earlier survey was absent from both Phase 02A s
 3. Observe available RAM and free space on both volumes. Close selected applications if needed. Choose server-only, paired or integrated mode using the table above.
 4. Keep VM/ISO/private evidence in their respective sibling directories. Check the E volume against the [storage budget](../../architecture/resource-allocation.md).
 5. Reconcile VMnet1 addresses against powered-off guests, active VPN routes and DHCP before assignment. Confirm VMnet1 host-only, no bridge or forwarding, and VMnet8 reserved for temporary maintenance.
-6. Once the owner confirms creating or powering on the guest after the upgrade checks, follow the [SOC-SRV runbook](../setup/soc-srv-provisioning.md). Record the recheck time, chosen guest count, post-boot memory pressure and actual results before starting a second guest.
+6. Once the owner confirms creating or powering on the guest after the host and network checks, follow the [SOC-SRV runbook](../setup/soc-srv-provisioning.md). Record the recheck time, chosen guest count, post-boot memory pressure and actual results before starting a second guest.

@@ -1,10 +1,12 @@
 # SOC Home Lab system architecture
 
+**Deployment boundary** · Linux SSH delivery is verified. Windows telemetry and Linux FIM below are design targets. See [evidence](../documentation/validation.md).
+
 Two endpoint operating systems produce different evidence for one analyst. The Windows guest supplies account, authentication, scheduling and process records. The Linux guest supplies authentication and file integrity records. One server joins the two streams by agent, rule and time. The analyst can follow a record from the guest to a decision and reproduce the case with a sanitized evidence set.
 
 ```mermaid
 flowchart LR
-    Win["WIN-ENDPOINT<br/>Windows Security and Sysmon"] -->|Agent events| Manager
+    Win["WIN-ENDPOINT<br/>Windows collection blocked"] -. planned .-> Manager
     Lin["LIN-ENDPOINT<br/>Authentication and FIM"] -->|Agent events| Manager
     subgraph Server["SOC-SRV / Ubuntu Server"]
         Manager["Wazuh manager<br/>Decode and match rules"] -->|Alert JSON| Beat["Filebeat"]

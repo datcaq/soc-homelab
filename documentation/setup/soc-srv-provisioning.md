@@ -4,7 +4,7 @@
 
 ## Before the first boot
 
-- Obtain the owner's separate confirmation to create or power on SOC-SRV after the VMware upgrade and media checks. Check that the patched Workstation build, Windows host protections and VMnet configuration passed their preparation checks. Verify the Canonical Ubuntu Server 24.04 LTS amd64 ISO against its authenticated checksum.
+- Obtain the owner's separate confirmation to create or power on SOC-SRV after media, host and network checks. Workstation 17.6.2 is the temporary compatibility candidate. Preserve host protections and every existing VM, hardware version and VMnet setting. Use VMnet1 for the first offline boot. Guest boot under WHP remains untested. Verify the Canonical Ubuntu Server 24.04 LTS amd64 ISO against its authenticated checksum.
 - Locate the workspace on E. The planned VM folder is `virtual-machines/SOC-SRV/` and the verified media is in `iso-images/`, both relative to the workspace root and outside the Git checkout. If the target already contains files, pause and identify the existing VM before proceeding.
 - Measure host **Available memory** immediately before boot. For the first SOC-SRV boot, prefer 12–15 GiB of available host RAM. The planning thresholds are about 11 GiB for SOC-SRV alone, 13 GiB with Linux, 17 GiB with Windows and 19 GiB for all three. Check that the VM, media, snapshots and working space still fit the 250 GiB budget. Record the sample and chosen concurrency.
 - In the Virtual Network Editor, inspect VMnet1 host-only, host address `192.168.175.1/24`, its DHCP pool and VMnet8 NAT settings. Reconcile reserved/static guests, leases, neighbor entries and VPN routes before assigning `192.168.175.10/24`. An empty neighbor cache cannot account for a powered-off static guest. If the address is occupied or routing overlaps, record the conflict and agree a replacement.
@@ -83,7 +83,7 @@ Execute from the stated vantage point with only the intended NIC attached. Inspe
 
 | Symptom | Next check and recovery |
 | --- | --- |
-| VM fails to start or host begins sustained paging | Compare current headroom with 11 GiB, check the selected patched build and its VBS-compatible mode, then retry with only SOC-SRV after the owner frees capacity. Preserve host security settings |
+| VM fails to start or host begins sustained paging | Compare current headroom with 11 GiB, check the installed build and its VBS-compatible mode, then retry with only SOC-SRV after the owner frees capacity. Preserve host security settings |
 | Installer cannot reach a mirror | Confirm the intended mode. Continue offline if supported, or attach the temporary VMnet8 NIC and inspect DHCP, DNS and default route there. Disconnect it after updates |
 | Host cannot reach SOC-SRV | Open the VMware console. Check VMnet selection, guest address/prefix, duplicate address, host adapter, listening service and firewall source rule |
 | Guest has external routing while isolated | Stop the acceptance run. Disconnect any temporary/bridged NIC, check autoconnect, host sharing/forwarding, DHCP and IPv6 RA. Repeat the IPv4 and IPv6 checks before accepting the guest |
