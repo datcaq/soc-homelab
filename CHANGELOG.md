@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Portfolio presentation
+
+- Added editable diagrams, a social preview and a guided walkthrough of the Linux evidence. The published v1.0.0 release and its original measurements are unchanged.
+
 ## v1.0.0 · Linux milestone
 
 - Added the SOC Monitoring saved objects and a sanitized capture of Linux alerts. Verified four matches for rule 5715 in the saved range.

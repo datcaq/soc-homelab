@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="490" viewBox="0 0 1024 490" role="img" aria-labelledby="title desc">
+<title id="title">From login to report</title>
+<desc id="desc">Read left to right on the top row and right to left below. Reporting starts only after exporting alerts.</desc>
+<defs>
+<radialGradient id="halo">
+<stop stop-color="#10485A"/>
+<stop offset="1" stop-color="#080F1C"/>
+</radialGradient>
+<linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop stop-color="#2DD4BF"/>
+<stop offset="1" stop-color="#38BDF8"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="2" cy="2" r="1.2" fill="#34526B"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="#080F1C"/>
+<rect x="38" y="38" width="282" height="94" rx="12" fill="#0E1D2F" stroke="#2DD4BF" stroke-width="2" />
+<text x="179.0" y="77" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">Endpoint event</text>
+<text x="179.0" y="110" fill="#2DD4BF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0">SSH journal</text>
+<circle cx="62" cy="38" r="19" stroke="#080F1C" fill="#18405A" stroke-width="2" />
+<text x="62" y="45" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
+<rect x="371" y="38" width="282" height="94" rx="12" fill="#0E1D2F" stroke="#2DD4BF" stroke-width="2" />
+<text x="512.0" y="77" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">Wazuh Agent</text>
+<text x="512.0" y="110" fill="#2DD4BF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0">LIN-ENDPOINT</text>
+<circle cx="395" cy="38" r="19" stroke="#080F1C" fill="#18405A" stroke-width="2" />
+<text x="395" y="45" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">2</text>
+<rect x="704" y="38" width="282" height="94" rx="12" fill="#0E1D2F" stroke="#2DD4BF" stroke-width="2" />
+<text x="845.0" y="77" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">Manager &amp; rules</text>
+<text x="845.0" y="110" fill="#2DD4BF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0">Decode and match</text>
+<circle cx="728" cy="38" r="19" stroke="#080F1C" fill="#18405A" stroke-width="2" />
+<text x="728" y="45" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="704" y="215" width="282" height="94" rx="12" fill="#0E1D2F" stroke="#38BDF8" stroke-width="2" />
+<text x="845.0" y="254" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">Indexer</text>
+<text x="845.0" y="287" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0">Via Filebeat</text>
+<circle cx="728" cy="215" r="19" stroke="#080F1C" fill="#18405A" stroke-width="2" />
+<text x="728" y="222" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
+<rect x="371" y="215" width="282" height="94" rx="12" fill="#0E1D2F" stroke="#38BDF8" stroke-width="2" />
+<text x="512.0" y="254" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">Dashboard</text>
+<text x="512.0" y="287" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0">Threat hunting</text>
+<circle cx="395" cy="215" r="19" stroke="#080F1C" fill="#18405A" stroke-width="2" />
+<text x="395" y="222" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">5</text>
+<rect x="38" y="215" width="282" height="94" rx="12" fill="#0E1D2F" stroke="#38BDF8" stroke-width="2" />
+<text x="179.0" y="254" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">Investigation</text>
+<text x="179.0" y="287" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0">Review the session</text>
+<circle cx="62" cy="215" r="19" stroke="#080F1C" fill="#18405A" stroke-width="2" />
+<text x="62" y="222" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0">6</text>
+<path d="M320 85H366" stroke="#2DD4BF" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -6L0 0L-10 6" stroke="#2DD4BF" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(366 85) rotate(0)"/>
+<path d="M653 85H699" stroke="#2DD4BF" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -6L0 0L-10 6" stroke="#2DD4BF" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(699 85) rotate(0)"/>
+<path d="M845 132V210" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -6L0 0L-10 6" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(845 210) rotate(90)"/>
+<path d="M704 262H658" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -6L0 0L-10 6" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(658 262) rotate(180)"/>
+<path d="M371 262H325" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -6L0 0L-10 6" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(325 262) rotate(180)"/>
+<path d="M179 309V407H349" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 7"/>
+<path d="M-10 -6L0 0L-10 6" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(349 407) rotate(0)"/>
+<text x="202" y="374" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0">Export</text>
+<rect x="354" y="358" width="632" height="94" rx="12" fill="#0E1D2F" stroke="#38BDF8" stroke-width="2" />
+<text x="670.0" y="397" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">7   Python reporting</text>
+<text x="670.0" y="430" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" letter-spacing="0">Offline analysis of saved alerts</text>
+</svg>

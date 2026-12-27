@@ -4,7 +4,7 @@
 
 SOC Monitoring rendered with real indexed alerts. The release includes four saved queries, six visualizations and one reviewed screenshot. [Evidence](documentation/validation.md#soc-monitoring).
 
-The owner selected Linux Security Monitoring and Detection Engineering for the first release. See the [evidence matrix](documentation/validation.md). Windows monitoring remains in v1.1. The approved release tag is v1.0.0.
+The owner selected Linux Security Monitoring and Detection Engineering for the first release. See the [evidence matrix](documentation/validation.md). Windows monitoring remains in v1.1. GitHub lists [v1.0.0](https://github.com/datcaq/soc-homelab/releases/tag/v1.0.0) as published at commit 78389f2. The dashboard dates are lab clock readings.
 
 ## Live integration
 

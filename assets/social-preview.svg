@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">SOC HOME LAB</title>
+<desc id="desc">Blue Team Portfolio. Security Operations and Detection Engineering. Monitor, detect, investigate, automate.</desc>
+<defs>
+<radialGradient id="halo">
+<stop stop-color="#10485A"/>
+<stop offset="1" stop-color="#080F1C"/>
+</radialGradient>
+<linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop stop-color="#2DD4BF"/>
+<stop offset="1" stop-color="#38BDF8"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="2" cy="2" r="1.2" fill="#34526B"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="#080F1C"/>
+<g transform="translate(1013 309) scale(1.03)">
+<circle cx="0" cy="0" r="263" stroke="none" fill="url(#halo)" stroke-width="2" />
+<rect x="-228" y="-226" width="456" height="452" fill="url(#grid)" opacity=".5"/>
+<circle cx="0" cy="0" r="119" stroke="#255168" fill="none" stroke-width="1.4" />
+<circle cx="0" cy="0" r="153" stroke="#255168" fill="none" stroke-width="1.4" />
+<circle cx="0" cy="0" r="185" stroke="#255168" fill="none" stroke-width="1.4" />
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(0)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(6)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(12)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(18)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(24)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(30)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(36)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(42)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(48)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(54)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(60)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(66)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(72)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(78)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(84)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(90)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(96)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(102)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(108)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(114)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(120)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(126)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(132)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(138)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(144)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(150)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(156)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(162)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(168)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(174)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(186)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(192)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(198)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(204)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(210)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(216)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(222)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(228)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(234)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(240)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(246)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(252)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(258)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(264)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(270)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(276)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(282)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(288)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(294)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(300)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(306)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(312)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(318)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(324)"/>
+<path d="M0 -174V-187" stroke="#2DD4BF" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(330)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(336)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(342)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(348)"/>
+<path d="M0 -174V-178" stroke="#477593" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(354)"/>
+<path d="M-125 -87 A152 152 0 0 1 -25 -150" stroke="#2DD4BF" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(0)"/>
+<path d="M-125 -87 A152 152 0 0 1 -25 -150" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(180)"/>
+<circle cx="-145" cy="49" r="6" stroke="#2DD4BF" fill="#080F1C" stroke-width="3" />
+<circle cx="145" cy="-49" r="6" stroke="#2DD4BF" fill="#080F1C" stroke-width="3" />
+<circle cx="-106" cy="-110" r="6" stroke="#2DD4BF" fill="#080F1C" stroke-width="3" />
+<circle cx="106" cy="110" r="6" stroke="#2DD4BF" fill="#080F1C" stroke-width="3" />
+<g transform="scale(1 1)">
+<path d="M82 0 H148 l28 28 h32" stroke="#37708B" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="208" cy="28" r="4" stroke="#38BDF8" fill="#080F1C" stroke-width="2" />
+<path d="M82 14 H167 l28 28 h23" stroke="#38BDF8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="218" cy="42" r="4" stroke="#38BDF8" fill="#080F1C" stroke-width="2" />
+<path d="M82 28 H186 l28 28 h14" stroke="#37708B" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="228" cy="56" r="4" stroke="#38BDF8" fill="#080F1C" stroke-width="2" />
+</g>
+<g transform="scale(-1 -1)">
+<path d="M82 0 H148 l28 28 h32" stroke="#37708B" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="208" cy="28" r="4" stroke="#38BDF8" fill="#080F1C" stroke-width="2" />
+<path d="M82 14 H167 l28 28 h23" stroke="#38BDF8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="218" cy="42" r="4" stroke="#38BDF8" fill="#080F1C" stroke-width="2" />
+<path d="M82 28 H186 l28 28 h14" stroke="#37708B" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="228" cy="56" r="4" stroke="#38BDF8" fill="#080F1C" stroke-width="2" />
+</g>
+<path d="M0 -108 L94 -70 V-6 Q94 66 0 113 Q-94 66 -94 -6 V-70 Z" stroke="url(#edge)" stroke-width="5" fill="#0A2134" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 -88 L76 -57 V-5 Q76 50 0 92 Q-76 50 -76 -5 V-57 Z" stroke="#316782" stroke-width="2" fill="#0B192C" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-67 1H-38L-21 -25L0 39L23 -45L39 1H68" stroke="url(#edge)" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-67" cy="1" r="5" stroke="#2DD4BF" fill="#2DD4BF" stroke-width="2" />
+<circle cx="68" cy="1" r="5" stroke="#38BDF8" fill="#38BDF8" stroke-width="2" />
+</g>
+<path d="M65 171h46" stroke="#2DD4BF" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="129" y="179" fill="#2DD4BF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="3">BLUE TEAM PORTFOLIO</text>
+<text x="59" y="298" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="91" font-weight="700" text-anchor="start" letter-spacing="-3">SOC HOME LAB</text>
+<text x="65" y="358" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="start" letter-spacing="-0.6">Security Operations &amp; Detection Engineering</text>
+<text x="65" y="436" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">Monitor  ·  Detect  ·  Investigate  ·  Automate</text>
+<path d="M65 515 H1215" stroke="#253C54" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="65" y="554" fill="#38BDF8" font-family="Consolas, monospace" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">github.com/datcaq/soc-homelab</text>
+<text x="1215" y="554" fill="#2DD4BF" font-family="Consolas, monospace" font-size="22" font-weight="700" text-anchor="end" letter-spacing="2">LINUX  /  v1.0</text>
+</svg>

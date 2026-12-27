@@ -36,7 +36,7 @@ P0 is an upcoming decision or prerequisite. P1 is required for the MVP. Complete
 | IR-01 Investigate three cases | P1 | DET-01 | Planned | T-05 links each UTC timeline and verdict to evidence |
 | PY-01 Test offline reporter | P1 | IR-01 and reviewed input | Planned | T-06 produces two groups, 3 valid, 1 invalid and safe outputs |
 | QA-01 Measure and reproduce | P1 | DET-01, IR-01, PY-01 | Planned | Complete T-01–T-07, including resource use, retention, repeat and sample counts |
-| PUB-01 Review release | P1 | QA-01, SEC-01 and owner authorization | Linux v1.0 approved | Reviewed staged files and README claims, evidence links and authorized publication |
+| PUB-01 Review release | P1 | QA-01, SEC-01 and owner authorization | Linux v1.0 published | Reviewed staged files and README claims, evidence links and authorized publication |
 
 ## Private evidence and generated files
 

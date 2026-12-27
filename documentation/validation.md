@@ -13,7 +13,7 @@ Historical checks below are scoped to the recorded sessions. LIVE VALIDATED does
 | Hunts | LIVE VALIDATED | [Four Linux queries](hunts.md) executed on the Indexer. Windows NOT TESTED |
 | T-05 case review | DOCUMENTED | IR-001 actual source pair, IR-002 and IR-003 tabletop. Independent replay pending |
 | T-06 reporter | FIXTURE VALIDATED | Five unittest methods passed including mixed 3 valid / 1 malformed, two rule IDs, no overwrite and spreadsheet quoting |
-| T-07 publication | DOCUMENTED | Owner authorized the Linux milestone. Verify the annotated v1.0.0 tag against the final commit |
+| T-07 publication | LIVE VALIDATED | [v1.0.0](https://github.com/datcaq/soc-homelab/releases/tag/v1.0.0) points to 78389f2. All 47 published files matched the release tree. The public ZIP matched the local SHA-256. |
 | Simulation and restore | NOT TESTED | No attack exercise or snapshot revert |
 
 ### EV-LIN · sanitized verification extract

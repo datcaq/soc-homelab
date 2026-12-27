@@ -1,12 +1,43 @@
-# SOC Home Lab — Linux Security Monitoring & Detection Engineering
+![SOC Home Lab — Security Operations and Detection Engineering. Blue Team Portfolio. Monitor, detect, investigate, automate.](assets/hero.svg)
 
-**v1.0 · Linux milestone** · [Evidence](documentation/validation.md) · [Detection rules](detections/lab.xml) · [Demo](documentation/portfolio.md)
+![Wazuh 4.14.11 · Ubuntu 24.04 LTS · Python 3.11+](assets/stack.svg)
 
-A Windows laptop hosts an isolated Wazuh lab. The objective is to trace an endpoint event through collection, detection and investigation, then reproduce the analysis without exposing a live system.
+[Dashboard](#soc-monitoring-dashboard) · [Detections](#detection-engineering) · [Hunts](#threat-hunting) · [Cases](#incident-investigation) · [Run the demo](#quick-start) · [Release v1.0.0](https://github.com/datcaq/soc-homelab/releases/tag/v1.0.0)
 
-**Verified outcome** · A Linux public-key login was indexed as rule 5715. [Inspect the sanitized evidence and test matrix](documentation/validation.md). After a subsequent boot the Indexer recorded another 5715 login. Two custom sudo rules passed wazuh-logtest and were deployed. The Manager reported LIN-ENDPOINT Active after restart. Windows collection and live endpoint triggers for the two custom rules remain open.
+# SOC Home Lab
 
-## Architecture and controls
+**Can an analyst explain a successful SSH login from the original journal entry to the final verdict?** I built an isolated Linux monitoring lab to answer that question. I traced a public-key login to Wazuh rule 5715, tested two custom sudo rules on the Manager and built an offline Python tool to reproduce the alert report.
+
+## Key achievements
+
+![307 alerts in the recorded window, 6 detection use cases, 2 deployed custom rules, 4 live Linux hunts, 3 investigations and 8 of 8 tests passed.](assets/metrics.svg)
+
+## SOC Monitoring Dashboard
+
+[![Wazuh Dashboard showing LIN-ENDPOINT, 307 alerts, severity levels, four SSH successes, top rule descriptions, two sudo alerts and an empty FIM panel.](documentation/soc-monitoring.jpg)](documentation/soc-monitoring.jpg)
+
+**307 indexed alerts** for LIN-ENDPOINT in the lab window from 4 Dec 00:00 to 28 Dec 00:00 UTC, 2026. The screenshot shows UTC+07. Multiple alerts can follow one action, so this count cannot measure attacks.
+
+- **4** SSH successes matched 5715. **2** root sudo alerts matched the built-in rule 5402.
+- The selected file integrity paths had no matching alerts. The agent list separately confirmed **001 · Active**.
+
+[Full-size capture](documentation/soc-monitoring.jpg) · [Dashboard and four saved queries](documentation/soc-monitoring.ndjson) · [Validation notes](documentation/validation.md#soc-monitoring)
+
+<details>
+<summary>Import the six panels into Wazuh</summary>
+
+In Dashboards Management → Saved objects → Import, select the NDJSON bundle and create new objects with unique IDs. Resolve the index pattern to `wazuh-alerts-*` or its local equivalent. Open **SOC Monitoring** and choose a range with local telemetry. The saved Lucene queries use LIN-ENDPOINT and the Discover time picker. The bundle contains configuration only.
+
+</details>
+
+## Architecture
+
+![Windows host and VMware Workstation. Linux sends events through VMnet1 to SOC-SRV. Windows monitoring is planned. The Dashboard queries the Indexer and Manager. Python reads exports offline.](assets/architecture.svg)
+
+Wazuh runs all-in-one on SOC-SRV. The agent sends events over TCP 1514 on VMnet1. UFW restricts the source address and the enrollment port closes after registration. The analyst uses a loopback SSH tunnel with pinned host keys and a verified Dashboard CA. NAT is reserved for maintenance.
+
+<details>
+<summary>Editable Mermaid topology and deployment notes</summary>
 
 ```mermaid
 flowchart LR
@@ -26,56 +57,111 @@ flowchart LR
   H --> V
 ```
 
-Addresses are historical DHCP observations. Check leases before using IP restrictions. VMware Workstation 17.6.2 runs Ubuntu Server 24.04 LTS and Windows Enterprise Evaluation. Wazuh 4.14.11 runs all-in-one with Filebeat 7.10.2. [Design](architecture/system-architecture.md) · [Inventory](documentation/inventory.md) · [Network](architecture/network-design.md).
+The diagram uses historical DHCP observations. Check leases before applying firewall rules. The deployment used VMware Workstation 17.6.2, Ubuntu Server 24.04 LTS and Filebeat 7.10.2. Use a patched hypervisor for a new build.
 
-VMnet1 carries telemetry. NAT is reserved for authorized maintenance. SSH uses pinned host keys and public keys. UFW limits ingestion by source. Enrollment access is temporary. Dashboard access uses a verified CA and loopback tunnel. Retain private keys, backups and raw evidence outside Git.
+[System design](architecture/system-architecture.md) · [Network](architecture/network-design.md) · [Inventory](documentation/inventory.md) · [Wazuh deployment](documentation/setup/wazuh-deployment.md)
 
-## Reproduce and investigate
+</details>
 
-1. Review [requirements](PROJECT_SPEC.md) and [host preparation](documentation/operations/host-preparation.md). Use patched virtualization and dedicated guests. Follow [SOC server provisioning](documentation/setup/soc-srv-provisioning.md) and [Wazuh setup](documentation/setup/wazuh-deployment.md).
-2. Follow [endpoint controls](documentation/endpoints.md). Verify Active and correlate an approved SSH session with an indexed event. Windows collection is gated.
-3. Open [six detections](detections/README.md), [five hunts](documentation/hunts.md) and [three case records](documentation/response.md). Compare the true login with the synthetic controls.
-4. Run offline with Python 3.11+ from this checkout. See [CLI reference](automation/README.md).
+## Security monitoring workflow
+
+![SSH journal to Agent, Manager rules, Filebeat and Indexer. Hunt in Dashboard, investigate the session, then export selected records for offline Python reporting.](assets/workflow.svg)
+
+An analyst checks the journal against the indexed alert, then exports selected records for offline review. Python reads saved JSON or JSONL.
+
+## Detection engineering
+
+All six cases passed local positive and negative fixture checks. ATT&CK IDs describe investigation hypotheses. A rule match alone cannot establish malicious intent.
+
+| Case | Signal or threshold | ATT&CK |
+|---|---|---|
+| DET-001 · SSH rejection | 5716 or 5760 | T1110 in context |
+| DET-002 · Repeated failures | Five rejects in 120 seconds for one endpoint, IP and account | T1110 |
+| DET-003 · Success after failures | 5715 after three rejects within 300 seconds on the same identity tuple | T1078 |
+| DET-004 · Privileged editor | Root sudo invokes visudo or sudoedit | T1548.003 |
+| DET-005 · Account administration | Root sudo invokes user or group management tools | T1098 / T1136.001 |
+| DET-006 · File integrity | Add, modify or delete on two sensitive configuration paths | Configuration drift |
+
+### Deployed rules
+
+| [XML source](detections/lab.xml) | Level | Manager logtest | Live endpoint alert |
+|---|---:|---|---|
+| 110641 · Privileged editor | 8 | Passed with visudo | Unobserved |
+| 110642 · Account administration | 9 | Passed with usermod | Unobserved |
+
+The first sudo sample triggered **5403**, Wazuh’s first-use rule. In the same logtest session both synthetic positives matched their intended child rules. Both negative controls stayed at **5402**. No account or policy change was needed.
+
+[Detection catalogue](detections/README.md) · [Engine evidence](detections/README.md#manager-engine-evidence) · [Fixture tests](detections/check.py)
+
+## Threat hunting
+
+Four searches ran on the live Indexer. The windows differ from the Dashboard range. Each link opens the query and investigation procedure.
+
+| Hypothesis | Source and investigation | Hits |
+|---|---|---:|
+| [001 · Success after failures](documentation/hunts.md#hunt-001--unexpected-authentication-sequence) | Order SSH alerts by identity in an 11-minute window | 1 success |
+| [002 · Unexpected privilege](documentation/hunts.md#hunt-002--privileged-commands-outside-maintenance) | Compare sudo commands with approved work over 24 hours | 0 |
+| [003 · Unapproved accounts](documentation/hunts.md#hunt-003--unexpected-provisioning) | Correlate syslog creation events and sudo over 7 days | 0 |
+| [004 · Sensitive file changes](documentation/hunts.md#hunt-004--sensitive-configuration-drift) | Review 48 hours of FIM by path and event order | 0 |
+
+Zero hits mean the query found no matching indexed documents in that window. Check source coverage, retention and decoder behavior before drawing a security conclusion.
+
+## Incident investigation
+
+**IR-001 · Real authentication record.** The journal recorded a public-key login at 06:55:42 UTC on 4 December. The [indexed alert](automation/ev-lin.json) followed at 06:55:44.909 UTC. The hunt found one success and no failure sequence. The approved verification session explains the login with moderate confidence. The 2.909-second gap includes clock effects.
+
+**IR-002 · Tabletop.** A synthetic sudo record showed a privileged editor invocation. Compare the change ticket and policy diff before escalating. Editor use alone cannot establish a write.
+
+**IR-003 · Tabletop.** A synthetic file sequence showed creation, modification and deletion. Compare baseline hashes and package transactions to distinguish atomic replacement from unexplained deletion. No live file was changed.
+
+[Case reports and response template](documentation/response.md)
+
+## Python security automation
+
+The [standard-library CLI](automation/report.py) validates timestamps and fields, converts times to UTC, classifies alerts by group and counts agents, rules, levels and source addresses. It writes CSV and Markdown locally.
+
+**Historical replay** · One valid record, zero rejected records, level 3, category `authentication_success`. The sanitized input omits the source IP.
+
+[Input](automation/ev-lin.json) → [CSV](automation/ev-lin-report/alerts.csv) · [Markdown report](automation/ev-lin-report/summary.md) · [Synthetic sample](automation/sample.jsonl)
+
+## Testing and validation
+
+**8/8 automated tests passed** across the [detection model](detections/check.py), [reporter unit tests](automation/test_report.py) and [CLI integration test](automation/test_integration.py). The [evidence matrix](documentation/validation.md) separates live observations, controlled inputs and untested scenarios.
+
+## Quick start
+
+From the repository root, use Python 3.11 or newer. No VM, credentials or network access are required for this replay.
 
 ```sh
-python detections/check.py
+python automation/report.py automation/ev-lin.json automation/generated/replay
 python -m unittest discover -s automation -v
-python automation/report.py automation/sample.jsonl automation/generated/demo
+python detections/check.py
 ```
 
-## Repository and evidence
+Expect `REPORT_DONE valid=1 invalid=0`. Choose a new output directory on repeat runs. See the [CLI reference](automation/README.md) for input formats and error handling.
 
-| Directory | Reviewer entry point |
+For the full lab, follow [requirements](PROJECT_SPEC.md) → [host preparation](documentation/operations/host-preparation.md) → [SOC server](documentation/setup/soc-srv-provisioning.md) → [Wazuh](documentation/setup/wazuh-deployment.md) → [endpoint enrollment](documentation/endpoints.md).
+
+## Repository structure
+
+| Path | Contents |
 |---|---|
-| architecture | Topology, sizing and decision records |
-| documentation | Runbooks, evidence, test scope and [demo walkthrough](documentation/portfolio.md) |
-| detections | Deployed XML and fixture controls |
-| automation | Offline reporter, synthetic input, tests and sample output |
+| [architecture](architecture/) | Topology, sizing and design decisions |
+| [detections](detections/) | Wazuh XML, detection logic and controls |
+| [documentation](documentation/) | Runbooks, hunts, investigations and evidence |
+| [automation](automation/) | Reporter, reviewed input, outputs and tests |
+| [assets](assets/) | Editable portfolio artwork and social preview |
 
-## Screenshots and verifiable evidence
+## Limitations and roadmap
 
-![SOC Monitoring in Wazuh showing Linux alert volume, level distribution, authentication, top descriptions, sudo and FIM](documentation/soc-monitoring.jpg)
+- **Linux v1.0.0** is [published](https://github.com/datcaq/soc-homelab/releases/tag/v1.0.0). Live custom-rule alerts, long-term retention and the independent API TLS name check remain open.
+- **Windows v1.1** includes licensing, baseline validation, Agent enrollment, Sysmon and Windows hunting. Windows monitoring has not been accepted.
+- **Security gate** · No attack simulation has been performed. [Hypervisor remediation](documentation/setup/vmware-upgrade.md) and separate approval are required first.
 
-**SOC Monitoring** recorded 307 indexed alerts for LIN-ENDPOINT in the saved window. Four matched SSH rule 5715 and two matched standard sudo rule 5402. Neither custom rule was observed in this panel. No alerts matched the two monitored FIM paths. Agent 001 was separately confirmed Active in the agent list.
+[Roadmap](ROADMAP.md) · [Open work](TODO.md) · [Validation](documentation/validation.md)
 
-[Download the saved objects](documentation/soc-monitoring.ndjson) · [Read the validation notes](documentation/validation.md#soc-monitoring)
+## Author
 
-In Dashboards Management → Saved objects → Import, select the NDJSON bundle and create new objects with unique IDs. Use the existing `wazuh-alerts-*` index pattern or resolve it to the corresponding local pattern. Open SOC Monitoring and adjust the saved UTC interval to your own telemetry. The four saved Lucene queries use the agent name LIN-ENDPOINT and the time picker in Discover. No alert documents are bundled with these objects.
+[**datcaq**](https://github.com/datcaq) · Security Operations · Detection Engineering · Blue Team · Security Automation
 
-| Review question | Evidence | Result |
-|---|---|---|
-| Did the Manager reconnect to Linux? | [Service and agent readback](documentation/validation.md#closure-checks) | Agent 001 Active after restart |
-| What did a normal login produce? | [Indexed record](automation/ev-lin.json) · [Analyst verdict](documentation/response.md) | Rule 5715, level 3 |
-| Did the custom rules match? | [Manager engine results](detections/README.md#manager-engine-evidence) | 110641 and 110642 matched synthetic inputs. Both controls stayed at 5402 |
-| What did the hunts find? | [Filters, time windows and counts](documentation/hunts.md) | Four Linux queries returned 1, 0, 0 and 0 hits in their respective windows |
-| Can a reviewer reproduce the report? | [CSV](automation/ev-lin-report/alerts.csv) · [Summary](automation/ev-lin-report/summary.md) | One sanitized event, one level 3 result, no rejected records |
-
-Eight automated tests passed. The historical export is a selected record and cannot describe the overall alert distribution.
-
-## Release boundaries
-
-Windows monitoring remains [v1.1 work](ROADMAP.md#windows-v11). No Windows Agent, Sysmon telemetry or attack simulation is claimed. The hypervisor upgrade and independent API TLS identity check remain open.
-
-## Lessons and next steps
-
-A running agent alone cannot establish indexing. A matching certificate fingerprint alone cannot establish hostname validity. Test both paths explicitly. Resolve the Windows license and administration gate, check live custom alert delivery during authorized maintenance and measure retention. Review [open work](TODO.md) and [release gates](documentation/validation.md) before publication.
+[Three-minute technical walkthrough](documentation/portfolio.md)

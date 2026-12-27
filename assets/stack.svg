@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="32" viewBox="0 0 506 32" role="img" aria-labelledby="stack">
+<title id="stack">Wazuh 4.14.11, Ubuntu 24.04 LTS and Python 3.11 or later</title>
+<g fill="#080F1C" stroke="#35526B">
+<rect x="1" y="1" width="147" height="30" rx="6"/>
+<rect x="157" y="1" width="190" height="30" rx="6"/>
+<rect x="356" y="1" width="149" height="30" rx="6"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" text-anchor="middle">
+<text x="74" y="21" fill="#2DD4BF">Wazuh 4.14.11</text>
+<text x="252" y="21" fill="#F1F5F9">Ubuntu 24.04 LTS</text>
+<text x="430" y="21" fill="#38BDF8">Python 3.11+</text>
+</g>
+</svg>

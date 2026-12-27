@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="350" viewBox="0 0 1010 350" role="img" aria-labelledby="title desc">
+<title id="title">Linux v1.0 results</title>
+<desc id="desc">307 observed lab alerts, six use cases, two deployed rules, four live Linux hunts, three cases and eight passing tests.</desc>
+<defs>
+<radialGradient id="halo">
+<stop stop-color="#10485A"/>
+<stop offset="1" stop-color="#080F1C"/>
+</radialGradient>
+<linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop stop-color="#2DD4BF"/>
+<stop offset="1" stop-color="#38BDF8"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="2" cy="2" r="1.2" fill="#34526B"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="#080F1C"/>
+<text x="43" y="74" fill="#2DD4BF" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" text-anchor="start" letter-spacing="0">307</text>
+<text x="43" y="113" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">Observed alerts</text>
+<text x="377" y="74" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" text-anchor="start" letter-spacing="0">6</text>
+<text x="377" y="113" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">Detection use cases</text>
+<text x="711" y="74" fill="#2DD4BF" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" text-anchor="start" letter-spacing="0">2</text>
+<text x="711" y="113" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">Deployed custom rules</text>
+<text x="43" y="204" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" text-anchor="start" letter-spacing="0">4</text>
+<text x="43" y="243" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">Live Linux hunts</text>
+<text x="377" y="204" fill="#2DD4BF" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" text-anchor="start" letter-spacing="0">3</text>
+<text x="377" y="243" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">Investigation cases</text>
+<text x="711" y="204" fill="#38BDF8" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" text-anchor="start" letter-spacing="0">8/8</text>
+<text x="711" y="243" fill="#F1F5F9" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">Automated tests</text>
+<path d="M355 35v219" stroke="#253C54" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M689 35v219" stroke="#253C54" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M43 281H969" stroke="#253C54" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="43" y="321" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0">307 alerts in the lab window  ·  One login can produce several alerts</text>
+</svg>

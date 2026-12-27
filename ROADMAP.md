@@ -12,7 +12,7 @@ Linux monitoring and detection engineering form v1.0. Keep the encrypted Windows
 4. Follow the [Windows collection procedure](documentation/setup/windows-collection.md). Verify Agent Active, remove temporary enrollment access and collect Security, System, Application and Sysmon Operational logs.
 5. Check field mappings before enabling Windows detections and HUNT-005. Trace a normal logon and benign process creation from local event ID and UTC to the indexed document. Preserve negative controls and redacted evidence. Review Windows acceptance separately from the simulation security gate.
 
-Phase 08 now includes historical CLI replay. Phase 09 now includes Manager engine tests, live Linux hunt results and reconnection evidence. Windows remains open. Phase 10 covers the approved Linux v1.0.0 publication.
+Phase 08 now includes historical CLI replay. Phase 09 now includes Manager engine tests, live Linux hunt results and reconnection evidence. Windows remains open. Phase 10 delivered the published Linux v1.0.0 release.
 
 ## Current execution order
 
