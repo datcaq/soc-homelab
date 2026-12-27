@@ -1,63 +1,81 @@
-# SOC Home Lab
+# SOC Home Lab — Linux Security Monitoring & Detection Engineering
 
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
-![Wazuh](https://img.shields.io/badge/SIEM-Wazuh-blue)
-![Python](https://img.shields.io/badge/Language-Python-3776AB)
-![License](https://img.shields.io/badge/License-MIT-green)
+**v1.0 · Linux milestone** · [Evidence](documentation/validation.md) · [Detection rules](detections/lab.xml) · [Demo](documentation/portfolio.md)
 
-## Overview
+A Windows laptop hosts an isolated Wazuh lab. The objective is to trace an endpoint event through collection, detection and investigation, then reproduce the analysis without exposing a live system.
 
-A personal Security Operations Center (SOC) home lab
-designed to develop practical skills in security
-monitoring, threat detection, log analysis, incident
-response, and security automation.
+**Verified outcome** · A Linux public-key login was indexed as rule 5715. [Inspect the sanitized evidence and test matrix](documentation/validation.md). After a subsequent boot the Indexer recorded another 5715 login. Two custom sudo rules passed wazuh-logtest and were deployed. The Manager reported LIN-ENDPOINT Active after restart. Windows collection and live endpoint triggers for the two custom rules remain open.
 
-## Project Objectives
+## Architecture and controls
 
-- Build a virtualized SOC environment.
-- Deploy and configure Wazuh SIEM.
-- Monitor Windows and Linux endpoints.
-- Analyze security logs and alerts.
-- Develop custom detection rules.
-- Map suspicious activities to MITRE ATT&CK.
-- Investigate and document security incidents.
-- Automate security tasks using Python.
+```mermaid
+flowchart LR
+  H[Windows analyst host .1]
+  subgraph VMware Workstation
+    V[VMnet1 host-only 192.168.175.0/24]
+    L[LIN-ENDPOINT Ubuntu .135] -->|Agent TCP 1514| V
+    W[WIN-ENDPOINT Windows 11 .136] -. planned .-> V
+    subgraph SOC-SRV Ubuntu .134
+      M[Wazuh Manager] --> B[Filebeat] --> I[Wazuh Indexer]
+      D[Wazuh Dashboard] --> I
+      D -->|API| M
+    end
+    V --> M
+    V -->|SSH tunnel| D
+  end
+  H --> V
+```
 
-## Planned Technologies
+Addresses are historical DHCP observations. Check leases before using IP restrictions. VMware Workstation 17.6.2 runs Ubuntu Server 24.04 LTS and Windows Enterprise Evaluation. Wazuh 4.14.11 runs all-in-one with Filebeat 7.10.2. [Design](architecture/system-architecture.md) · [Inventory](documentation/inventory.md) · [Network](architecture/network-design.md).
 
-| Technology | Purpose |
+VMnet1 carries telemetry. NAT is reserved for authorized maintenance. SSH uses pinned host keys and public keys. UFW limits ingestion by source. Enrollment access is temporary. Dashboard access uses a verified CA and loopback tunnel. Retain private keys, backups and raw evidence outside Git.
+
+## Reproduce and investigate
+
+1. Review [requirements](PROJECT_SPEC.md) and [host preparation](documentation/operations/host-preparation.md). Use patched virtualization and dedicated guests. Follow [SOC server provisioning](documentation/setup/soc-srv-provisioning.md) and [Wazuh setup](documentation/setup/wazuh-deployment.md).
+2. Follow [endpoint controls](documentation/endpoints.md). Verify Active and correlate an approved SSH session with an indexed event. Windows collection is gated.
+3. Open [six detections](detections/README.md), [five hunts](documentation/hunts.md) and [three case records](documentation/response.md). Compare the true login with the synthetic controls.
+4. Run offline with Python 3.11+ from this checkout. See [CLI reference](automation/README.md).
+
+```sh
+python detections/check.py
+python -m unittest discover -s automation -v
+python automation/report.py automation/sample.jsonl automation/generated/demo
+```
+
+## Repository and evidence
+
+| Directory | Reviewer entry point |
 |---|---|
-| Wazuh | SIEM and security monitoring |
-| Ubuntu Server | Linux environment |
-| Windows | Endpoint monitoring |
-| Sysmon | Windows event collection |
-| Python | Security automation |
-| Sigma | Detection engineering |
-| MITRE ATT&CK | Threat classification |
-| Wireshark | Network traffic analysis |
+| architecture | Topology, sizing and decision records |
+| documentation | Runbooks, evidence, test scope and [demo walkthrough](documentation/portfolio.md) |
+| detections | Deployed XML and fixture controls |
+| automation | Offline reporter, synthetic input, tests and sample output |
 
-## Project Roadmap
+## Screenshots and verifiable evidence
 
-- [x] Initialize GitHub repository
-- [ ] Design SOC architecture
-- [ ] Set up virtual machines
-- [ ] Deploy Wazuh SIEM
-- [ ] Configure endpoint monitoring
-- [ ] Develop detection rules
-- [ ] Perform incident investigations
-- [ ] Implement security automation
-- [ ] Complete project documentation
+![SOC Monitoring in Wazuh showing Linux alert volume, level distribution, authentication, top descriptions, sudo and FIM](documentation/soc-monitoring.jpg)
 
-## Project Status
+**SOC Monitoring** recorded 307 indexed alerts for LIN-ENDPOINT in the saved window. Four matched SSH rule 5715 and two matched standard sudo rule 5402. Neither custom rule was observed in this panel. No alerts matched the two monitored FIM paths. Agent 001 was separately confirmed Active in the agent list.
 
-Currently under development.
+[Download the saved objects](documentation/soc-monitoring.ndjson) · [Read the validation notes](documentation/validation.md#soc-monitoring)
 
-## Disclaimer
+In Dashboards Management → Saved objects → Import, select the NDJSON bundle and create new objects with unique IDs. Use the existing `wazuh-alerts-*` index pattern or resolve it to the corresponding local pattern. Open SOC Monitoring and adjust the saved UTC interval to your own telemetry. The four saved Lucene queries use the agent name LIN-ENDPOINT and the time picker in Discover. No alert documents are bundled with these objects.
 
-This project is intended for educational and defensive
-cybersecurity purposes. All security simulations will
-be conducted within an authorized lab environment.
+| Review question | Evidence | Result |
+|---|---|---|
+| Did the Manager reconnect to Linux? | [Service and agent readback](documentation/validation.md#closure-checks) | Agent 001 Active after restart |
+| What did a normal login produce? | [Indexed record](automation/ev-lin.json) · [Analyst verdict](documentation/response.md) | Rule 5715, level 3 |
+| Did the custom rules match? | [Manager engine results](detections/README.md#manager-engine-evidence) | 110641 and 110642 matched synthetic inputs. Both controls stayed at 5402 |
+| What did the hunts find? | [Filters, time windows and counts](documentation/hunts.md) | Four Linux queries returned 1, 0, 0 and 0 hits in their respective windows |
+| Can a reviewer reproduce the report? | [CSV](automation/ev-lin-report/alerts.csv) · [Summary](automation/ev-lin-report/summary.md) | One sanitized event, one level 3 result, no rejected records |
 
-## License
+Eight automated tests passed. The historical export is a selected record and cannot describe the overall alert distribution.
 
-This project is licensed under the MIT License.
+## Release boundaries
+
+Windows monitoring remains [v1.1 work](ROADMAP.md#windows-v11). No Windows Agent, Sysmon telemetry or attack simulation is claimed. The hypervisor upgrade and independent API TLS identity check remain open.
+
+## Lessons and next steps
+
+A running agent alone cannot establish indexing. A matching certificate fingerprint alone cannot establish hostname validity. Test both paths explicitly. Resolve the Windows license and administration gate, check live custom alert delivery during authorized maintenance and measure retention. Review [open work](TODO.md) and [release gates](documentation/validation.md) before publication.
