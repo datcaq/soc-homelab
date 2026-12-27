@@ -1,0 +1,43 @@
+"""Local pre-publication checks for the Git working set. No network, no staging."""
+import hashlib
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sensitive = re.compile(
+    r"BEGIN[ ].*PRIVATE KEY|(?:password|token|secret)\s*[:=]\s*\S{5,}|gh[pousr]_\w{20}"
+    r"|AKIA[A-Z0-9]{16}|(?:[A-Z0-9]{5}-){4}[A-Z0-9]{5}|[A-Za-z]:\\Users\\"
+    r"|[A-Za-z]:[\\/](?:Dai_Hoc|Users)[\\/]|/(?:home|Users)/[^/ ]+/|ssh-ed25519[ ]AAAA|Bearer [\w.-]{12}", re.I)
+paths = subprocess.check_output(["git", "ls-files", "-co", "--exclude-standard", "-z"])
+files = {Path(f.decode()) for f in paths.split(b"\0") if f}
+failures = []
+for p in sorted(files):
+    if p == Path("documentation/soc-monitoring.jpg") and not p.is_symlink() and p.is_file():
+        # Require another privacy review whenever the screenshot changes.
+        if hashlib.sha256(p.read_bytes()).hexdigest() != "abc70291555159d1610f9b0341a42889cf97d9e2fc1de5ad903f79977b555d13":
+            failures.append((p, "review replacement screenshot"))
+        continue
+    if p.is_symlink() or p != Path("automation/ev-lin.json") and p.suffix.lower() not in ("", ".py", ".txt", ".md", ".csv", ".xml", ".jsonl", ".ndjson"):
+        failures.append((p, "inspect file type"))
+        continue
+    if not p.is_file():
+        failures.append((p, "unavailable"))
+        continue
+    fenced = False
+    for i, line in enumerate(p.read_text(encoding="utf-8-sig").splitlines(), 1):
+        if sensitive.search(line) or line.rstrip() != line:
+            failures.append((p, i))
+        if line.startswith("~~~") or line.startswith(chr(96) * 3):
+            fenced = not fenced
+        if fenced or p.suffix != ".md" or line.startswith("    "):
+            continue
+        for target in re.findall(r"\]\(([^) #]+)", line):
+            if "://" not in target:
+                path = (p.parent / target).resolve()
+                if not path.is_relative_to(Path.cwd()) or path.relative_to(Path.cwd()) not in files:
+                    failures.append((p, i))
+for path, reason in failures:
+    print(path, reason)
+print(f"REVIEW_DONE files={len(files)} findings={len(failures)}")
+sys.exit(int(bool(failures)))

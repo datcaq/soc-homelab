@@ -1,0 +1,15 @@
+{
+  "agent": {
+    "name": "LIN-ENDPOINT"
+  },
+  "rule": {
+    "level": 3,
+    "groups": [
+      "syslog",
+      "sshd",
+      "authentication_success"
+    ],
+    "id": "5715"
+  },
+  "timestamp": "2026-12-04T06:55:44.909+0000"
+}

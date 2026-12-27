@@ -1,0 +1,4 @@
+utc,agent,rule,severity,category,source
+2026-01-01T17:00:00+00:00,fixture-1,5715,3,authentication_success,192.0.2.5
+2026-01-01T17:00:00+00:00,fixture-1,5715,3,authentication_success,192.0.2.5
+2026-01-01T17:00:00+00:00,fixture-2,550,7,syscheck,
